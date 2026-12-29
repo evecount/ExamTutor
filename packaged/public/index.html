@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Paste your own notes and get a printable quiz-card pack. One payment, no account.">
+<title>ExamTutor: quiz cards from your own notes</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="phone">
+
+  <section class="screen active" id="screen-hero" aria-labelledby="hero-title">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span class="name">ExamTutor</span></div>
+    <h1 id="hero-title">Quiz cards from <span class="hl">your own notes.</span></h1>
+    <p class="sub">Paste or upload the notes you already have. Tap Quiz me. You get a printable pack of about 20 questions, each with an answer and a short rationale.</p>
+    <div class="hero-card">
+      <div class="kicker">How it works</div>
+      <ul>
+        <li><b>1.</b> Paste or upload your notes. Confirm they are yours, and that you are an adult.</li>
+        <li><b>2.</b> See a free preview of two sample cards.</li>
+        <li><b>3.</b> If the cards look useful, pay once for the full pack and a download link by email.</li>
+      </ul>
+    </div>
+    <div class="card honest">
+      <h3>The honest bit</h3>
+      <p>ExamTutor is a study aid for adult students and teachers. It is not an official exam, not a grade promise, and not a substitute for teaching. Cards are built only from the notes you submit. Exam dumps and published papers are refused. There is no account and nothing to share.</p>
+      <p class="price-line"><strong>US$5 one-time.</strong> No subscription, ever.</p>
+    </div>
+    <div class="cta">
+      <button class="btn-primary" id="btn-start" type="button">Quiz me</button>
+      <p class="scroll-note center">Free preview first. Pay only if the cards help.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-notes" aria-labelledby="notes-title">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span class="name">ExamTutor</span></div>
+    <h2 id="notes-title" tabindex="-1">Your notes</h2>
+    <p class="q-sub">Plain text or Markdown. Up to 12,000 characters. The pack stays grounded in what you paste.</p>
+    <div class="field">
+      <label for="title">Pack title (optional)</label>
+      <input id="title" type="text" maxlength="80" placeholder="e.g. Cell biology revision">
+    </div>
+    <div class="field">
+      <label for="notes">Notes</label>
+      <textarea id="notes" rows="12" maxlength="12000" placeholder="Paste your notes here."></textarea>
+      <p class="hint-text" id="notes-count">0 / 12000</p>
+    </div>
+    <div class="field">
+      <label for="file">Or upload a .txt or .md file</label>
+      <input id="file" type="file" accept=".txt,.md,text/plain,text/markdown">
+    </div>
+    <label class="check"><input id="own-notes" type="checkbox"> These are my own notes, not an exam dump or someone else’s paper.</label>
+    <label class="check"><input id="adult" type="checkbox"> I am an adult (18 or older).</label>
+    <p class="form-error" id="notes-error" role="alert" hidden></p>
+    <div class="cta">
+      <div class="btn-row">
+        <button class="btn-back" id="btn-notes-back" type="button">Back</button>
+        <button class="btn-primary" id="btn-preview" type="button">Quiz me</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-preview" aria-labelledby="preview-title">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span class="name">ExamTutor</span></div>
+    <h1 class="smaller" id="preview-title" tabindex="-1">A free <span class="hl">preview.</span></h1>
+    <p class="sub" id="preview-summary"></p>
+    <div id="preview-cards"></div>
+    <div class="card paywall" id="card-paywall">
+      <h3>Want the full pack?</h3>
+      <p>The paid pack has about 20 cards. Each card has the question, the answer, and a short rationale taken from your notes. You can print it or save it as a PDF.</p>
+      <div class="price">US$5 one-time</div>
+      <p>Checkout shows US$5 before you pay. After payment, a download link is emailed to the address you enter on Stripe.</p>
+      <button class="btn-primary" id="btn-checkout" type="button">Continue to checkout</button>
+      <p class="form-error light" id="checkout-error" role="alert" hidden></p>
+    </div>
+    <div class="cta">
+      <button class="btn-ghost bordered" id="btn-edit" type="button">Edit my notes</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-status" aria-labelledby="status-title">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span class="name">ExamTutor</span></div>
+    <h1 class="smaller" id="status-title" tabindex="-1">One moment.</h1>
+    <p class="sub" id="status-message" role="status" aria-live="polite">Checking your order.</p>
+    <div class="cta">
+      <button class="btn-primary" id="btn-status-retry" type="button" hidden>Check again</button>
+      <button class="btn-ghost" id="btn-status-home" type="button">Back to the start</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-pack" aria-labelledby="pack-title">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span class="name">ExamTutor</span></div>
+    <h1 class="smaller" id="pack-title" tabindex="-1">Your quiz-card <span class="hl">pack.</span></h1>
+    <p class="sub" id="pack-summary"></p>
+    <div class="card no-print" id="card-downloads">
+      <h3>Take it with you</h3>
+      <p>Print the pack, download the printable file, or keep the private link from your email.</p>
+      <div class="stack">
+        <button class="btn-primary" id="btn-print" type="button">Print / save PDF</button>
+        <button class="btn-secondary" id="btn-download" type="button">Download printable pack</button>
+        <button class="btn-secondary" id="btn-retry" type="button" hidden>Retry building the pack</button>
+      </div>
+      <p class="form-error" id="pack-message" role="status" aria-live="polite" hidden></p>
+    </div>
+    <div id="pack-cards"></div>
+    <div class="card disclaimer">
+      <h3>Please read this</h3>
+      <p>ExamTutor builds study cards from the notes you submitted. It does not know your syllabus beyond those notes, and it does not promise a mark or a result.</p>
+    </div>
+  </section>
+
+  <footer class="no-print">
+    <p>ExamTutor by Eve Count. A printable quiz-card pack for adults, from your own notes.</p>
+    <p class="footer-links">
+      <button class="linklike" type="button" data-legal="disclaimer">Disclaimer</button>
+      <button class="linklike" type="button" data-legal="terms">Terms</button>
+      <button class="linklike" type="button" data-legal="refunds">Refunds</button>
+    </p>
+  </footer>
+</div>
+
+<dialog id="legal-dialog" aria-labelledby="legal-title">
+  <h2 id="legal-title"></h2>
+  <div id="legal-body"></div>
+  <button class="btn-primary" id="btn-legal-close" type="button">Close</button>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
