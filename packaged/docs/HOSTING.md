@@ -22,6 +22,7 @@ Never commit `.env` files.
 
 - Stripe test-mode then live keys, webhook endpoint, and the existing
   US$5 price
+- `QUIZ_AI_API_KEY` for the capped Gemini adapter
 - Resend domain verification
 - Refund policy wording
 - Deploy / publish, only with an explicit go

@@ -52,14 +52,15 @@ function makeFakeCore({ failGenerate = false } = {}) {
         ? { status: 'ok', reasons: [], message: '' }
         : { status: 'not_eligible', reasons: ['gate'], message: 'Confirm adult own notes.' };
     },
-    generatePreview: () => ({
+    notesHaveEnoughMaterial: () => true,
+    generatePreview: async () => ({
       title: 'Fake pack', preview: true, cardCount: 2, totalCards: 20,
       cards: [
         { n: 1, question: 'Q1 from notes?', answer: null, rationale: null },
         { n: 2, question: 'Q2 from notes?', answer: null, rationale: null },
       ],
     }),
-    generatePack() {
+    async generatePack() {
       if (failGenerate) {
         const err = new Error('forced generation failure');
         err.status = 422;
@@ -158,12 +159,14 @@ async function startApp(overrides = {}) {
     downloadLinkSecret: DOWNLOAD_SECRET,
     resendApiKey: 're_fake_for_tests_only',
     emailFrom: 'ExamTutor <noreply@example.test>',
+    quizAiApiKey: 'quiz_fake_for_tests_only',
     amountCents: 500,
     currency: 'usd',
     rateLimits: {
       preview: { limit: 1000, windowMs: 600_000 },
       checkout: { limit: 1000, windowMs: 600_000 },
       download: { limit: 1000, windowMs: 600_000 },
+      previewAi: { limit: 1000, windowMs: 600_000 },
     },
     ...overrides.config,
   };
@@ -213,6 +216,22 @@ const completedEvent = (order, extra = {}) => ({
 function downloadQuery(orderId, secret = DOWNLOAD_SECRET) {
   return `orderId=${encodeURIComponent(orderId)}&sig=${encodeURIComponent(signDownloadToken(orderId, secret))}`;
 }
+
+test('missing AI key fails closed: preview and checkout 503, no template pack, no Stripe call', async () => {
+  const app = await startApp({ config: { quizAiApiKey: '' } });
+  try {
+    const preview = await post(app.base, '/api/preview', { answers: { notes: 'n', ownNotes: true, adult: true } });
+    assert.equal(preview.status, 503);
+    const p = await preview.json();
+    assert.equal(p.error, 'ai_not_configured');
+    assert.ok(p.missing.includes('QUIZ_AI_API_KEY'));
+    const { res, body } = await checkout(app);
+    assert.equal(res.status, 503);
+    assert.equal(body.error, 'ai_not_configured');
+    assert.match(body.message, /Nothing has been charged/);
+    assert.equal(app.stripeCalls.length, 0);
+  } finally { await app.close(); }
+});
 
 test('health and preview work without Stripe env; checkout fails clearly', async () => {
   const app = await startApp({ config: { stripeSecretKey: '', stripeWebhookSecret: '', priceExamTutor: '', publicBaseUrl: '' } });
@@ -436,7 +455,7 @@ test('async payment success grants after an unpaid completed session', async () 
 test('generation failure after payment can be retried without paying again', async () => {
   let failPaid = false;
   const core = makeFakeCore();
-  core.generatePack = () => {
+  core.generatePack = async () => {
     if (failPaid) throw new Error('temporary');
     return structuredClone(fakePack);
   };

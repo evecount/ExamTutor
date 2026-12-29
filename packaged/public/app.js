@@ -85,6 +85,12 @@
         rationale.className = 'rationale';
         rationale.textContent = `Why. ${card.rationale}`;
         el.append(answer, rationale);
+        if (card.source) {
+          const source = document.createElement('p');
+          source.className = 'rationale';
+          source.textContent = `From your notes. ${card.source}`;
+          el.append(source);
+        }
       } else {
         const locked = document.createElement('p');
         locked.className = 'rationale';

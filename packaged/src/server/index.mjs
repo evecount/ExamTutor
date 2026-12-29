@@ -6,3 +6,4 @@ export {
   signDownloadToken, verifyDownloadToken, downloadPath, downloadUrl,
   sendDownloadEmail, missingEmailEnv, buildDownloadEmail,
 } from './email.mjs';
+export { createQuizAi, createQuizAiFromConfig, missingAiEnv } from './ai.mjs';

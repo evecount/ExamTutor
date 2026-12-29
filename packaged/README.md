@@ -28,8 +28,9 @@ only. Download email is skipped until `RESEND_API_KEY`, `EMAIL_FROM` and
 
 ## Shape
 
-- `src/core/` note caps, exam-dump refusal, grounded quiz-card generation,
-  quality checks, printable HTML. Server-side only. No paid model.
+- `src/core/` note caps, exam-dump refusal, AI-backed quiz-card generation,
+  quality checks, printable HTML. Server-side only.
+- `src/server/ai.mjs` capped Gemini adapter. Tests stub the model.
 - `src/server/` one Node service: static frontend, `/api/preview`,
   `/api/checkout`, signature-verified `/api/stripe/webhook`, token-gated
   `/api/pack` and `/api/pack.html`, HMAC-signed `/api/download`.
@@ -44,17 +45,27 @@ Node 24. No build step.
 
 ## Cost
 
-Generation is deterministic and does not call an AI model. Expected
-per-order model cost: **US$0**. Hosting target is Render free tier, Turso
-free tier, and Resend free tier.
+A paid order uses one unpaid preview call (2 cards) and one paid pack call
+(about 20 cards). With Gemini 3.5 Flash-Lite list prices of US$0.30 / US$2.50
+per million input/output tokens, and caps of 12,000 note characters plus
+3,500 output tokens, the worst-case model cost is about **US$0.015 per
+order**. Hosting target is Render free tier, Turso free tier, and Resend
+free tier.
+
+Preview is rate-limited to 6 requests per IP per 10 minutes, plus a process
+cap of 40 unpaid model calls per 10 minutes. Checkout does not generate the
+full pack. If `QUIZ_AI_API_KEY` is unset, preview and checkout return 503.
+There is no template-card fallback.
 
 ## Caps and guardrails
 
 - Notes: 600 to 12,000 characters.
 - Buyer must confirm the notes are their own and that they are an adult.
 - Exam dumps and published papers are refused.
-- Every kept card must be non-empty, unique, well-formed, and grounded in
-  the submitted notes.
+- Notes need at least 12 distinct sentences. Thin notes are refused before
+  checkout; the pack is not padded with filler.
+- Every kept card must be non-empty, unique, well-formed, cite a supporting
+  excerpt from the notes, and must not give the answer away in the question.
 - Unpaid preview is rate-limited and returns two questions only.
 
 Refund wording is an owner placeholder. This pass does not invent a policy.

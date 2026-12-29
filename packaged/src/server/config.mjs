@@ -12,7 +12,8 @@ export const DEFAULTS = Object.freeze({
   successPath: '/success.html',
   cancelPath: '/?checkout=cancelled',
   rateLimits: Object.freeze({
-    preview: Object.freeze({ limit: 20, windowMs: 10 * 60 * 1000 }),
+    preview: Object.freeze({ limit: 6, windowMs: 10 * 60 * 1000 }),
+    previewAi: Object.freeze({ limit: 40, windowMs: 10 * 60 * 1000 }),
     checkout: Object.freeze({ limit: 10, windowMs: 10 * 60 * 1000 }),
     download: Object.freeze({ limit: 30, windowMs: 10 * 60 * 1000 }),
   }),
@@ -39,6 +40,9 @@ export function configFromEnv(env = process.env) {
     resendApiKey: env.RESEND_API_KEY || '',
     emailFrom: env.EMAIL_FROM || '',
     downloadLinkSecret: env.DOWNLOAD_LINK_SECRET || '',
+    quizAiApiKey: env.QUIZ_AI_API_KEY || '',
+    quizAiModel: env.QUIZ_AI_MODEL || 'gemini-3.5-flash-lite',
+    quizAiBaseUrl: env.QUIZ_AI_BASE_URL || '',
   };
 }
 

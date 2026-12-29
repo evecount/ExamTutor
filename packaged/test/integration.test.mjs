@@ -9,7 +9,7 @@ import { createApp } from '../src/server/app.mjs';
 import { createMemoryStore } from '../src/server/store.mjs';
 import { createStripeClient } from '../src/server/stripe.mjs';
 import { signDownloadToken } from '../src/server/email.mjs';
-import { SAMPLE_NOTES, validAnswers, EXAM_DUMP } from './fixtures.mjs';
+import { SAMPLE_NOTES, validAnswers, EXAM_DUMP, stubCompleteQuiz } from './fixtures.mjs';
 
 const SECRET = 'whsec_fake_integration_only';
 const DOWNLOAD_SECRET = 'download_fake_integration_only';
@@ -29,14 +29,20 @@ test('real preview -> checkout -> signed webhook -> pack + printable download + 
       { status: 200, headers: { 'Content-Type': 'application/json' } });
   };
   const store = createMemoryStore();
+  const wiredCore = {
+    ...core,
+    generatePack: (answers, opts = {}) => core.generatePack(answers, { ...opts, completeQuiz: stubCompleteQuiz }),
+    generatePreview: (answers, opts = {}) => core.generatePreview(answers, { ...opts, completeQuiz: stubCompleteQuiz }),
+  };
   const handler = createApp({
-    store, core, now: () => clock.t, fetchImpl: fakeFetch,
+    store, core: wiredCore, now: () => clock.t, fetchImpl: fakeFetch,
     log: { warn() {}, error() {} },
     config: {
       stripeSecretKey: 'sk_test_fake_only', stripeWebhookSecret: SECRET,
       priceExamTutor: 'price_fake_examtutor',
       publicBaseUrl: 'https://example.test', downloadLinkSecret: DOWNLOAD_SECRET,
       resendApiKey: 're_fake_only', emailFrom: 'ExamTutor <noreply@example.test>',
+      quizAiApiKey: 'quiz_fake_for_tests_only',
       amountCents: 500,
     },
     stripe: createStripeClient({ secretKey: 'sk_test_fake_only', fetchImpl: fakeFetch }),
@@ -95,7 +101,8 @@ test('real preview -> checkout -> signed webhook -> pack + printable download + 
     const paid = await (await fetch(base + '/api/pack', { headers: { Authorization: `Bearer ${co.accessToken}` } })).json();
     assert.ok(paid.pack.cardCount >= 12);
     assert.ok(paid.pack.cards.every((c) => c.question && c.answer && c.rationale));
-    assert.ok(paid.pack.cards.every((c) => SAMPLE_NOTES.toLowerCase().includes(c.answer.toLowerCase())));
+    assert.ok(paid.pack.cards.every((c) => SAMPLE_NOTES.toLowerCase().includes(c.source.toLowerCase())));
+    assert.ok(paid.pack.cards.every((c) => !c.question.toLowerCase().includes(c.answer.toLowerCase())));
 
     const htmlRes = await fetch(base + '/api/pack.html', { headers: { Authorization: `Bearer ${co.accessToken}` } });
     assert.equal(htmlRes.status, 200);

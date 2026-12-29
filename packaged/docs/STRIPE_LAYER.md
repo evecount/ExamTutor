@@ -49,6 +49,10 @@ Rules the code enforces:
   signature is over the order ID only. A full refund turns the link off.
 - **Retry.** If pack generation fails after payment, `/api/pack` and
   `/api/retry` can rebuild it without a second charge.
+- **AI adapter.** Cards are written by a capped Gemini adapter
+  (`QUIZ_AI_API_KEY`, optional `QUIZ_AI_MODEL` / `QUIZ_AI_BASE_URL`).
+  Checkout does not generate the full pack. Missing key returns 503.
+  Template cards are never sold as a fallback.
 
 ## Environment (names only)
 
@@ -64,6 +68,9 @@ See `.env.example`.
 - `RESEND_API_KEY`
 - `EMAIL_FROM`
 - `DOWNLOAD_LINK_SECRET`
+- `QUIZ_AI_API_KEY`
+- `QUIZ_AI_MODEL` (default `gemini-3.5-flash-lite`)
+- `QUIZ_AI_BASE_URL` (optional)
 
 Live catalogue IDs already created: product `prod_VtiwepeyAwXncd`, price
 `price_1UrvUNJX7P4FcFtYMLkw639u`. Confirm live/test mode before copying IDs

@@ -33,8 +33,8 @@ export function validateAnswers(input) {
   if (notes && looksLikeExamDump(notes)) {
     errors.push('Exam dumps and published exam papers are not accepted. Paste your own notes.');
   }
-  if (notes && splitUnits(notes).length < 6) {
-    errors.push('Notes need more distinct sentences so cards can stay grounded.');
+  if (notes && splitUnits(notes).length < CAPS.minUnits) {
+    errors.push(`Notes need at least ${CAPS.minUnits} distinct sentences so a pack can be written without filler.`);
   }
 
   let title = typeof input.title === 'string' ? input.title.replace(/\s+/g, ' ').trim() : '';

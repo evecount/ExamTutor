@@ -18,6 +18,7 @@ import { DEFAULTS, missingStripeEnv } from './config.mjs';
 import { createMemoryStore } from './store.mjs';
 import { createStripeClient, verifyWebhookSignature } from './stripe.mjs';
 import { downloadUrl, sendDownloadEmail, verifyDownloadToken } from './email.mjs';
+import { missingAiEnv } from './ai.mjs';
 
 const DEFAULT_PUBLIC_DIR = resolve(fileURLToPath(new URL('../../public', import.meta.url)));
 
@@ -202,7 +203,7 @@ export function createApp({
 
   async function packForOrder(order) {
     if (order.answers?.pack?.cards?.length) return order.answers.pack;
-    const pack = core.generatePack(order.answers, { preview: false });
+    const pack = await core.generatePack(order.answers, { preview: false });
     const answers = { ...order.answers, pack };
     await store.updateOrder(order.id, { answers });
     return pack;
@@ -261,11 +262,21 @@ export function createApp({
         disclaimer: core.DISCLAIMER,
       });
     }
+    const missingAi = missingAiEnv(cfg);
+    if (missingAi.length) {
+      return fail(res, 503, 'ai_not_configured',
+        'Quiz generation is not configured yet. No pack has been sold.', { missing: missingAi });
+    }
+    if (rateLimited('previewAi', 'global')) {
+      return fail(res, 429, 'rate_limited', 'Too many previews right now; try again in a few minutes.');
+    }
     try {
-      const preview = core.generatePreview(answers);
+      const preview = await core.generatePreview(answers);
       return sendJson(res, 200, { screening, preview, disclaimer: core.DISCLAIMER });
     } catch (err) {
-      return fail(res, 422, 'generation_failed', err.message || 'Could not build a preview from these notes.');
+      const status = err?.status === 503 ? 503 : 422;
+      return fail(res, status, err?.code || 'generation_failed',
+        err.message || 'Could not build a preview from these notes.');
     }
   }
 
@@ -281,10 +292,14 @@ export function createApp({
     if (screening.status !== 'ok') {
       return fail(res, 422, 'screening_refused', screening.message || 'ExamTutor is not available for this request.', { screening });
     }
-    try {
-      core.generatePack(answers, { preview: false });
-    } catch (err) {
-      return fail(res, 422, 'generation_failed', err.message || 'Could not build a quiz pack from these notes.');
+    if (typeof core.notesHaveEnoughMaterial === 'function' && !core.notesHaveEnoughMaterial(answers.notes)) {
+      return fail(res, 422, 'generation_failed',
+        'These notes do not have enough distinct material for a quiz-card pack.');
+    }
+    const missingAi = missingAiEnv(cfg);
+    if (missingAi.length) {
+      return fail(res, 503, 'ai_not_configured',
+        'Quiz generation is not configured yet. Nothing has been charged.', { missing: missingAi });
     }
     const missing = missingStripeEnv(cfg);
     if (missing.length) {
@@ -493,6 +508,7 @@ export function createApp({
         return sendJson(res, 200, {
           ok: true, service: 'examtutor',
           stripeConfigured: missingStripeEnv(cfg).length === 0,
+          aiConfigured: missingAiEnv(cfg).length === 0,
         });
       }
       if (route === 'POST /api/preview') return await handlePreview(req, res);
