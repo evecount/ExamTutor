@@ -1,0 +1,541 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "The picture shows 30 tarts shared equally onto 6 plates. Which description below is correct?",
+      "visual": {
+        "type": "grid",
+        "content": "🥧🥧🥧🥧🥧",
+        "count": 6
+      },
+      "items": [
+        {
+          "id": "q1d1",
+          "text": "5 groups of 6"
+        },
+        {
+          "id": "q1d2",
+          "text": "6 groups of 5"
+        },
+        {
+          "id": "q1d3",
+          "text": "5 + 6"
+        }
+      ],
+      "target": {
+        "id": "q1t1",
+        "correctItemId": "q1d2"
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Which number sentence matches the groups of items shown?",
+      "visual": {
+        "type": "grid",
+        "content": "⭐⭐⭐",
+        "count": 4
+      },
+      "items": [
+        {
+          "id": "q2d1",
+          "text": "4 × 3"
+        },
+        {
+          "id": "q2d2",
+          "text": "3 × 4"
+        },
+        {
+          "id": "q2d3",
+          "text": "4 + 3"
+        }
+      ],
+      "target": {
+        "id": "q2t1",
+        "correctItemId": "q2d1"
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "10 oranges are packed equally into 5 bags. Which description matches how the oranges are packed?",
+      "visual": {
+        "type": "grid",
+        "content": "🍊🍊",
+        "count": 5
+      },
+      "items": [
+        {
+          "id": "q3d1",
+          "text": "5 groups of 2"
+        },
+        {
+          "id": "q3d2",
+          "text": "2 groups of 5"
+        },
+        {
+          "id": "q3d3",
+          "text": "5 + 2"
+        }
+      ],
+      "target": {
+        "id": "q3t1",
+        "correctItemId": "q3d1"
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": "Which number sentence correctly describes the picture?",
+      "visual": {
+        "type": "grid",
+        "content": "😊😊",
+        "count": 3
+      },
+      "items": [
+        {
+          "id": "q4d1",
+          "text": "3 × 2"
+        },
+        {
+          "id": "q4d2",
+          "text": "2 × 3"
+        },
+        {
+          "id": "q4d3",
+          "text": "2 + 3"
+        }
+      ],
+      "target": {
+        "id": "q4t1",
+        "correctItemId": "q4d1"
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": "What is the time shown on the clock? The short hand points to the 3 and the long hand points to the 1.",
+      "visual": {
+        "type": "grid",
+        "content": "🕒",
+        "count": 1
+      },
+      "items": [
+        {
+          "id": "q5d1",
+          "text": "1:03"
+        },
+        {
+          "id": "q5d2",
+          "text": "1:15"
+        },
+        {
+          "id": "q5d3",
+          "text": "3:01"
+        },
+        {
+          "id": "q5d4",
+          "text": "3:05"
+        }
+      ],
+      "target": {
+        "id": "q5t1",
+        "correctItemId": "q5d4"
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": "Devi played for half an hour. She stopped playing at 12 noon. What time did she start playing?",
+      "visual": {
+        "type": "grid",
+        "content": "🕛",
+        "count": 1
+      },
+      "items": [
+        {
+          "id": "q6d1",
+          "text": "11:30 am"
+        },
+        {
+          "id": "q6d2",
+          "text": "11:30 pm"
+        },
+        {
+          "id": "q6d3",
+          "text": "12:30 am"
+        },
+        {
+          "id": "q6d4",
+          "text": "12:30 pm"
+        }
+      ],
+      "target": {
+        "id": "q6t1",
+        "correctItemId": "q6d1"
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": "Sue has 18 stamps. She puts them into 3 equal groups. How many stamps are in each group?",
+      "visual": {
+        "type": "grid",
+        "content": "🖼️",
+        "count": 18
+      },
+      "items": [
+        {
+          "id": "q7d1",
+          "text": "3"
+        },
+        {
+          "id": "q7d2",
+          "text": "6"
+        },
+        {
+          "id": "q7d3",
+          "text": "9"
+        }
+      ],
+      "target": {
+        "id": "q7t1",
+        "correctItemId": "q7d2"
+      }
+    },
+    {
+      "id": "q8",
+      "prompt": "How many groups of crayons are there?",
+      "visual": {
+        "type": "grid",
+        "content": "🖍️🖍️🖍️🖍️",
+        "count": 8
+      },
+      "items": [
+        {
+          "id": "q8d1",
+          "text": "4"
+        },
+        {
+          "id": "q8d2",
+          "text": "8"
+        },
+        {
+          "id": "q8d3",
+          "text": "32"
+        }
+      ],
+      "target": {
+        "id": "q8t1",
+        "correctItemId": "q8d2"
+      }
+    },
+    {
+      "id": "q9",
+      "prompt": "How many crayons are in each group?",
+      "visual": {
+        "type": "grid",
+        "content": "🖍️🖍️🖍️🖍️",
+        "count": 8
+      },
+      "items": [
+        {
+          "id": "q9d1",
+          "text": "4"
+        },
+        {
+          "id": "q9d2",
+          "text": "8"
+        },
+        {
+          "id": "q9d3",
+          "text": "32"
+        }
+      ],
+      "target": {
+        "id": "q9t1",
+        "correctItemId": "q9d1"
+      }
+    },
+    {
+      "id": "q10",
+      "prompt": "There are 8 groups of 4 crayons. How many crayons are there altogether?",
+      "visual": {
+        "type": "grid",
+        "content": "🖍️🖍️🖍️🖍️",
+        "count": 8
+      },
+      "items": [
+        {
+          "id": "q10d1",
+          "text": "12"
+        },
+        {
+          "id": "q10d2",
+          "text": "24"
+        },
+        {
+          "id": "q10d3",
+          "text": "32"
+        }
+      ],
+      "target": {
+        "id": "q10t1",
+        "correctItemId": "q10d3"
+      }
+    },
+    {
+      "id": "q11",
+      "prompt": "John had his breakfast at 7:10 am. Where should the minute hand point to show the time?",
+      "visual": {
+        "type": "grid",
+        "content": "🕖",
+        "count": 1
+      },
+      "items": [
+        {
+          "id": "q11d1",
+          "text": "To the number 10"
+        },
+        {
+          "id": "q11d2",
+          "text": "To the number 2"
+        },
+        {
+          "id": "q11d3",
+          "text": "To the number 7"
+        }
+      ],
+      "target": {
+        "id": "q11t1",
+        "correctItemId": "q11d2"
+      }
+    },
+    {
+      "id": "q12",
+      "prompt": "Which equation has the same answer as 3 + 3 + 3?",
+      "visual": {
+        "type": "grid",
+        "content": "❤️",
+        "count": 9
+      },
+      "items": [
+        {
+          "id": "q12d1",
+          "text": "2 + 2"
+        },
+        {
+          "id": "q12d2",
+          "text": "3 x 3"
+        },
+        {
+          "id": "q12d3",
+          "text": "6 x 2"
+        }
+      ],
+      "target": {
+        "id": "q12t1",
+        "correctItemId": "q12d2"
+      }
+    },
+    {
+      "id": "q13",
+      "prompt": "Jayden baked 15 cupcakes. He put 3 cupcakes into one box. How many boxes would he need?",
+      "visual": {
+        "type": "grid",
+        "content": "🧁",
+        "count": 15
+      },
+      "items": [
+        {
+          "id": "q13d1",
+          "text": "3"
+        },
+        {
+          "id": "q13d2",
+          "text": "5"
+        },
+        {
+          "id": "q13d3",
+          "text": "15"
+        }
+      ],
+      "target": {
+        "id": "q13t1",
+        "correctItemId": "q13d2"
+      }
+    },
+    {
+      "id": "q14",
+      "prompt": "Which equation has the same answer as 3 + 3 + 3?",
+      "visual": {
+        "type": "grid",
+        "content": "❤️",
+        "count": 9
+      },
+      "items": [
+        {
+          "id": "q14d1",
+          "text": "2 + 2"
+        },
+        {
+          "id": "q14d2",
+          "text": "3 x 3"
+        },
+        {
+          "id": "q14d3",
+          "text": "6 x 2"
+        }
+      ],
+      "target": {
+        "id": "q14t1",
+        "correctItemId": "q14d2"
+      }
+    },
+    {
+      "id": "q15",
+      "prompt": "Drag the matching description for the equation: 2 + 2 + 2",
+      "items": [
+        {
+          "id": "q15d1",
+          "text": "2 groups of 2"
+        },
+        {
+          "id": "q15d2",
+          "text": "6 + 6 + 6 + 6"
+        },
+        {
+          "id": "q15d3",
+          "text": "3 twos"
+        }
+      ],
+      "target": {
+        "id": "q15t1",
+        "correctItemId": "q15d3"
+      }
+    },
+    {
+      "id": "q16",
+      "prompt": "Drag the matching description for the equation: 4 x 6",
+      "items": [
+        {
+          "id": "q16d1",
+          "text": "2 groups of 2"
+        },
+        {
+          "id": "q16d2",
+          "text": "6 + 6 + 6 + 6"
+        },
+        {
+          "id": "q16d3",
+          "text": "3 twos"
+        }
+      ],
+      "target": {
+        "id": "q16t1",
+        "correctItemId": "q16d2"
+      }
+    },
+    {
+      "id": "q17",
+      "prompt": "Read the TV schedule below. Which show lasts for 1 hour?\n\n7:30am Wildlife\n8:15am The Flash\n9:45am Yum Yum\n10:30am Hop Over\n11:30am Ollie and Friends",
+      "items": [
+        {
+          "id": "q17d1",
+          "text": "Wildlife"
+        },
+        {
+          "id": "q17d2",
+          "text": "The Flash"
+        },
+        {
+          "id": "q17d3",
+          "text": "Hop Over"
+        }
+      ],
+      "target": {
+        "id": "q17t1",
+        "correctItemId": "q17d3"
+      }
+    },
+    {
+      "id": "q18",
+      "prompt": "Read the TV schedule below. If Siti turns on the TV at 8:00 am, what show is she watching?\n\n7:00am News\n7:30am Wildlife\n8:15am The Flash",
+      "items": [
+        {
+          "id": "q18d1",
+          "text": "News"
+        },
+        {
+          "id": "q18d2",
+          "text": "Wildlife"
+        },
+        {
+          "id": "q18d3",
+          "text": "The Flash"
+        }
+      ],
+      "target": {
+        "id": "q18t1",
+        "correctItemId": "q18d2"
+      }
+    },
+    {
+      "id": "q19",
+      "prompt": "Kim bought 2 boxes of apples (10 apples/box).\nLingli bought 4 bags of apples (5 apples/bag).\n\nTrue or False: \"Lingli bought more apples than Kim.\"",
+      "items": [
+        {
+          "id": "q19d1",
+          "text": "True"
+        },
+        {
+          "id": "q19d2",
+          "text": "False"
+        }
+      ],
+      "target": {
+        "id": "q19t1",
+        "correctItemId": "q19d2"
+      }
+    },
+    {
+      "id": "q20",
+      "prompt": "Kim has 20 apples in total.\n\nTrue or False: \"Kim can pack all her apples equally into bags of 5.\"",
+      "items": [
+        {
+          "id": "q20d1",
+          "text": "True"
+        },
+        {
+          "id": "q20d2",
+          "text": "False"
+        }
+      ],
+      "target": {
+        "id": "q20t1",
+        "correctItemId": "q20d1"
+      }
+    },
+    {
+      "id": "q21",
+      "prompt": "A farmer sells eggs in trays of 4. He sold a total of 9 trays of eggs on Sunday. How many eggs did he sell altogether on Sunday?",
+      "visual": {
+        "type": "grid",
+        "content": "🥚🥚🥚🥚",
+        "count": 9
+      },
+      "items": [
+        {
+          "id": "q21d1",
+          "text": "13"
+        },
+        {
+          "id": "q21d2",
+          "text": "36"
+        },
+        {
+          "id": "q21d3",
+          "text": "27"
+        }
+      ],
+      "target": {
+        "id": "q21t1",
+        "correctItemId": "q21d2"
+      }
+    }
+  ]
+}
